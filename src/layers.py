@@ -52,7 +52,6 @@ class Affine:
         self.x = x
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
         return x @ self.W + self.b
-        raise NotImplementedError("Affine.forward를 구현하세요.")
 
     def backward(self, dout):
         """
@@ -77,9 +76,6 @@ class Affine:
         self.db = np.sum(dout, axis=0) # b의 gradient
         dx = dout @ self.W.T # 앞 층으로 흘려보낼 gradient
         return dx
-
-        # raise NotImplementedError("Affine.backward를 구현하세요.")
-
 
 
 class BatchNorm:

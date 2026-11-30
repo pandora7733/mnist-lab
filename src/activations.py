@@ -39,7 +39,6 @@ class ReLU:
         out = x.copy()
         out[self.mask] = 0
         return out
-        raise NotImplementedError("ReLU.forward를 구현하세요.")
 
     def backward(self, dout):
         """
@@ -55,5 +54,3 @@ class ReLU:
         dx = dout.copy()
         dx[self.mask] = 0
         return dx
-        
-        # raise NotImplementedError("ReLU.backward를 구현하세요.")

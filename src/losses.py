@@ -62,7 +62,7 @@ class SoftmaxWithLoss:
         avg_result = np.mean(result)  # 스칼라
         return avg_result
 
-        
+
 
 
     def backward(self):
@@ -82,4 +82,11 @@ class SoftmaxWithLoss:
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
         # TODO: 위 1~3 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
+
+        batch_size = self.y_prob.shape[0]
+        dx = self.y_prob.copy()  # (batch_size, num_classes)
+        dx[np.arange(batch_size), self.y_true] -= 1  # 정답 클래스
+        dx /= batch_size  # batch 평균
+        return dx
+
+        # raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
